@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather for Hunza, Murree and Lahore from Skyline Travel Co.">
+  <title>Explore the Weather | Skyline Travel Co.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23123a5c'/%3E%3Cstop offset='1' stop-color='%23081426'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%237dd3fc'/%3E%3Cpath d='M6 51L26 23L39 42L45 35L58 51Z' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Skyline Travel Co.</p>
+      <h1>Explore the <span>Weather</span></h1>
+      <p class="subtitle">Check the skies before you pack. Live conditions for three of Pakistan's favourite travel destinations.</p>
+    </header>
+
+    <main class="dashboard">
+      <section class="weather-card" aria-labelledby="cityTitle">
+        <div class="card-top">
+          <div>
+            <p class="card-label">Current conditions</p>
+            <h2 id="cityTitle">Hunza</h2>
+          </div>
+          <span class="live-badge"><span class="live-dot"></span>Live</span>
+        </div>
+
+        <div class="weather-stage">
+          <div class="weather-body" id="weatherBody">
+            <div class="weather-info">
+              <div class="temp-row">
+                <span class="temperature" id="temperature">--</span>
+                <span class="degree">°</span>
+                <span class="unit">C</span>
+              </div>
+              <p class="condition" id="condition">Loading weather…</p>
+              <p class="updated" id="updated">Fetching latest data</p>
+            </div>
+            <div class="weather-icon" id="weatherIcon" aria-hidden="true">⛅</div>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite" hidden>
+            <span class="status-icon" aria-hidden="true">⚠️</span>
+            <div class="spinner" id="spinner" aria-hidden="true"></div>
+            <p id="statusText">Fetching live weather…</p>
+            <button class="retry-button" id="retryButton" type="button" hidden>Try again</button>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span class="foot-label">Temperature in Celsius</span>
+          <span class="foot-city" id="footCity">Hunza, Pakistan</span>
+        </div>
+      </section>
+
+      <section class="city-panel" aria-labelledby="chooseTitle">
+        <div class="panel-head">
+          <h2 id="chooseTitle">Choose a destination</h2>
+          <p>Select a city to see its latest weather.</p>
+        </div>
+
+        <div class="city-list" id="cityList">
+          <button class="city-button active" type="button" data-city="Hunza" aria-pressed="true">
+            <span class="city-emoji" aria-hidden="true">🏔️</span>
+            <span class="city-text">
+              <span class="city-name">Hunza</span>
+              <span class="city-region">Gilgit-Baltistan</span>
+            </span>
+            <span class="city-check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="city-button" type="button" data-city="Murree" aria-pressed="false">
+            <span class="city-emoji" aria-hidden="true">🌲</span>
+            <span class="city-text">
+              <span class="city-name">Murree</span>
+              <span class="city-region">Punjab</span>
+            </span>
+            <span class="city-check" aria-hidden="true">✓</span>
+          </button>
+
+          <button class="city-button" type="button" data-city="Lahore" aria-pressed="false">
+            <span class="city-emoji" aria-hidden="true">🕌</span>
+            <span class="city-text">
+              <span class="city-name">Lahore</span>
+              <span class="city-region">Punjab</span>
+            </span>
+            <span class="city-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <p class="panel-note">Live weather data from Open-Meteo. Updates automatically when you switch cities.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Pack light, travel far, and always check the sky.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
